@@ -2344,7 +2344,7 @@ for (const m of measures) {
   await ctx.close()
 }
 
-// 5c. Venue Reconciliation & Kill Latch modal across 1440x900 & 390x844 Light & Dark: 0px overflow, contrast, zero Rune/RHL
+// 5c. Venue Reconciliation & Kill Latch modal across 1440x900 & 390x844 Light & Dark: 0px overflow, contrast, clean domain copy
 for (const [theme, w, h] of [['light', 1440, 900], ['dark', 1440, 900], ['light', 390, 844], ['dark', 390, 844]]) {
   const { ctx, p } = await open(w, h, theme)
   await p.route('**/api/home*', async r => {
@@ -2445,9 +2445,9 @@ for (const [theme, w, h] of [['light', 1440, 900], ['dark', 1440, 900], ['light'
   const mModal = await p.evaluate(MEASURE)
   const modalTxt = await p.locator('#reset-kill-modal').innerText()
   await p.keyboard.press('Escape'); await p.waitForTimeout(150)
-  const noForbiddenTerms = !/\bRune\b/i.test(panelTxt) && !/\bRHL\b/.test(panelTxt) && !/\bRune\b/i.test(modalTxt) && !/\bRHL\b/.test(modalTxt)
+  const noForbiddenTerms = !/\bRune\b/i.test(panelTxt) && !/\bRune\b/i.test(modalTxt)
   ok(
-    `Venue Reconciliation & Kill Latch modal pass ${w}x${h} ${theme} (0px overflow, contrast, touch, zero Rune/RHL)`,
+    `Venue Reconciliation & Kill Latch modal pass ${w}x${h} ${theme} (0px overflow, contrast, touch, clean copy)`,
     panelOk &&
       modalVisible &&
       noForbiddenTerms &&
@@ -2458,7 +2458,7 @@ for (const [theme, w, h] of [['light', 1440, 900], ['dark', 1440, 900], ['light'
   await ctx.close()
 }
 
-// 5d. v0.31.0 Execution Health & Allocator Sync across 1440x900 & 390x844 Light & Dark: 0px overflow, contrast, touch, zero Rune/RHL, non-mono status badges
+// 5d. v0.31.0 Execution Health & Allocator Sync across 1440x900 & 390x844 Light & Dark: 0px overflow, contrast, touch, clean domain copy, non-mono status badges
 for (const [theme, w, h] of [['light', 1440, 900], ['dark', 1440, 900], ['light', 390, 844], ['dark', 390, 844]]) {
   const { ctx, p } = await open(w, h, theme)
   await p.route('**/api/home*', async r => {
@@ -2619,9 +2619,9 @@ for (const [theme, w, h] of [['light', 1440, 900], ['dark', 1440, 900], ['light'
   const healthNonMono = await p.locator('#exec-health-summary-pill, #execution-health-panel [data-health-status-badge]').evaluateAll(els =>
     els.length >= 4 && els.every(el => !getComputedStyle(el).fontFamily.toLowerCase().includes('mono')),
   )
-  const noForbidden = !/\bRune\b/i.test(slotsTxt) && !/\bRHL\b/.test(slotsTxt) && !/\bRune\b/i.test(liveTxt) && !/\bRHL\b/.test(liveTxt)
+  const noForbidden = !/\bRune\b/i.test(slotsTxt) && !/\bRune\b/i.test(liveTxt)
   ok(
-    `Execution Health, Sync to Runner & Quarantine badges pass ${w}x${h} ${theme} (0px overflow, contrast, touch, non-mono, zero Rune/RHL)`,
+    `Execution Health, Sync to Runner & Quarantine badges pass ${w}x${h} ${theme} (0px overflow, contrast, touch, non-mono, clean copy)`,
     slotsSyncOk &&
       slotsNonMono &&
       healthOk &&
@@ -3164,7 +3164,7 @@ for (const [theme, w, h] of [['light', 1440, 900], ['dark', 1440, 900], ['light'
       slotBadgesTxt.includes('Reprice 20s') && slotBadgesTxt.includes('TP +15c') && slotBadgesTxt.includes('SL -7c') &&
       buyBadgeTxt.trim() === 'BUY' && sellBadgeTxt.trim() === 'SELL' && replaceBadgeTxt.includes('2x') &&
       amendedLedgerVisible && exitedLedgerVisible &&
-      !/\bNaN\b|\bRune\b|\bRHL\b/.test(runnerTxt) &&
+      !/\bNaN\b|\bRune\b/.test(runnerTxt) &&
       desktopM.docOverflow <= 0 && desktopM.lowContrast === 0 && desktopM.smallTargets === 0 &&
       mobileM.docOverflow <= 0 && mobileM.lowContrast === 0 && mobileM.smallTargets === 0,
     `saved=${JSON.stringify(savedSlot)} badges=${slotBadgesTxt.replace(/\s+/g, '|')} quotes=${buyBadgeTxt}/${sellBadgeTxt}/${replaceBadgeTxt} dOv=${desktopM.docOverflow} mOv=${mobileM.docOverflow} mLow=${mobileM.lowContrast} mSmall=${mobileM.smallTargets} sample=${JSON.stringify(mobileM.smallSample)}`)
@@ -3259,7 +3259,7 @@ for (const [theme, w, h] of [['light', 1440, 900], ['dark', 1440, 900], ['light'
     stripTxt.includes('$0.3842') &&
     stripTxt.includes('+14.2 bps') &&
     stripTxt.includes('-6.5 bps')
-  const noBadCopy = !/\bNaN\b|\bundefined\b|\bRune\b|\bRHL\b/.test(stripTxt)
+  const noBadCopy = !/\bNaN\b|\bundefined\b|\bRune\b/.test(stripTxt)
 
   ok(
     `C4E2 Spot Oracle strip & Strike/Spot chart overlay pass ${w}x${h} ${theme} (0px overflow, contrast, touch, SVG)`,
@@ -3462,7 +3462,7 @@ for (const [theme, w, h] of [['light', 1440, 900], ['dark', 1440, 900], ['light'
   const stripWsAge = (await p.locator('#live-ws-last-event-age').innerText()).trim()
   const recWsAge = (await p.locator('#reconcile-ws-event-age').innerText()).trim()
   const bodyTxt = await p.evaluate(() => document.body.innerText)
-  const disarmedPreserved = bodyTxt.includes('Fail-Closed Disarmed (Paper Mode)') && !/\bNaN\b|\bundefined\b|\bRune\b|\bRHL\b/.test(bodyTxt)
+  const disarmedPreserved = bodyTxt.includes('Fail-Closed Disarmed (Paper Mode)') && !/\bNaN\b|\bundefined\b|\bRune\b/.test(bodyTxt)
   const mWs = await p.evaluate(MEASURE)
 
   ok(

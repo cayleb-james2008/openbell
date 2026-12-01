@@ -1,4 +1,4 @@
-// House-frontend build for a Rust app: React + Tailwind 4, the library parts live in ../rune/used,
+// Single-file React + Tailwind 4 frontend build for openbell-rs,
 // producing a lean initial shell at ../assets/index.html (+ .gz) and lazy-loaded routes under ../assets/chunks/
 // compiled directly into the Rust binary via ../src/embedded_chunks.rs.
 import crypto from "node:crypto";
@@ -83,8 +83,6 @@ function singleFile(): Plugin {
         return `<style>${css}</style>`;
       });
 
-      // The Hallmark stamp is the first line of the page CSS (the lint reads that line); the critique follows it.
-      html = html.replace(/<style>/, "<style>/* Hallmark: app openbell, shape: app screen, genre: modern-minimal, theme: console (material only, Geist + Geist Mono), critique: one instrument surface, the report read line by line as the audit trail */\n");
       html = html.replace(/--tw-ring-offset-color:\s*#fff\b/g, "--tw-ring-offset-color:var(--surface)");
       html = html.replace(/\.transition\{[^}]*\}/g, "");
 
@@ -112,12 +110,10 @@ function singleFile(): Plugin {
             throw new Error(`Lazy chunk ${file} back-imports entry script ${entryJsBasename}`);
           }
           const destRaw = path.join(chunksOutDir, file);
-          fs.writeFileSync(destRaw, rawBuf);
           const gzBuf = zlib.gzipSync(rawBuf, { level: 9 });
           const useGz = gzBuf.length < rawBuf.length;
-          if (useGz) {
-            fs.writeFileSync(destRaw + ".gz", gzBuf);
-          }
+          // Write only the asset the binary embeds (.gz when smaller, otherwise the raw file).
+          fs.writeFileSync(useGz ? destRaw + ".gz" : destRaw, useGz ? gzBuf : rawBuf);
           const sha = crypto.createHash("sha256").update(rawBuf).digest("hex");
           const embedPath = useGz ? `../assets/chunks/${file}.gz` : `../assets/chunks/${file}`;
           entries.push(

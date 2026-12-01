@@ -1,21 +1,6 @@
-/* house-frontend tokens: the ONE source for colour, radius, shadow, spacing and type.
- *
- * Look: the "Square UI" kit, as measured and written down in
- *   skill/references/square-ui-spec.md   (called SPEC below; the owner's notes and numbers, no kit artwork)
+/* Shared UI design tokens: colour, radius, shadow, spacing, and typography roles.
  * Light is the default. Dark is selected by [data-theme="dark"], or by the system
  * preference when no data-theme attribute is set on <html>.
- *
- * Source labels, used beside every value (the same words square-ui-spec.md uses):
- *   MEASURED   read from the kit pictures by square-ui-spec.md (that file marks them "M")
- *   ESTIMATED  1x CSS size derived from 2x-3x exports, +/- 1px (square-ui-spec.md marks them "E")
- *   DERIVED    chosen here from the measured set; no kit picture shows it
- *   OWNER      the owner's own rule, which overrides the kit where they differ
- *
- * OWNER type rule (2026-11-10, "TOO SMALL" about 8 to 13px text): body text is never
- * below 14px and nothing a person reads is below 12px. square-ui-spec.md lists 11px labels and
- * 9px kbd text; they are raised to 12px here and marked OWNER.
- *
- * Imported by starter/src/index.css (as ../../references/tokens.css) after `@import "tailwindcss"`.
  */
 
 /* ---------- 1. Light theme (default) ---------- */
@@ -254,9 +239,7 @@
   --radius: 10px;          /* control base: input/button 9-10. ESTIMATED. rounded-sm|md|lg|xl derive from it (6/8/10/14) */
 }
 
-/* Motion: the same numbers as starter/src/motion.ts (scripts/motion-source.mjs checks they match). Tailwind takes them as
-   duration-(--dur-press) and ease-(--ease-house); a literal duration-200, delay-75 or ease-out in screen code fails the source check.
-   Each value's source is in references/motion.md. */
+/* Motion timing tokens: aligned with src/motionProps.ts and CSS utilities duration-(--dur-press) / ease-(--ease-house). */
 :root {
   --dur-press: 150ms;      /* press feedback: scale(0.97) 150ms on :active */
   --dur-reveal: 180ms;     /* hover inside (hover: hover) and (pointer: fine), tooltips & small popovers */
@@ -394,8 +377,7 @@
   }
 }
 
-/* Round 3 (Hallmark floor): no default palette, no default shadows. Every colour the copied parts can name
-   resolves to a role token of this app; the Console theme has no shadow (theme.css). */
+/* Token floor: no default Tailwind palette, no default shadows. Every colour resolves to a semantic token. */
 @theme {
   --shadow: none;
   --color-red-*: initial;

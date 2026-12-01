@@ -9,13 +9,15 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-publish
   cancel-in-progress: false
 
 env:
@@ -45,8 +47,15 @@ jobs:
           grep -qE "^## \[?$crate\]?( |$)" CHANGELOG.md || { echo "CHANGELOG.md has no entry for version $crate"; exit 1; }
           echo "publish=true" >> "$GITHUB_OUTPUT"
 
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --locked -- --test-threads=1
+
   build:
-    needs: plan
+    needs: [plan, test]
     if: ${{ needs.plan.outputs.publish == 'true' }}
     strategy:
       fail-fast: false
@@ -98,4 +107,10 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v${{ needs.plan.outputs.version }}" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$BIN v${{ needs.plan.outputs.version }}" --notes-file notes.md
+        run: |
+          ver="${{ needs.plan.outputs.version }}"
+          if gh release view "v${ver}" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "release v${ver} already exists: skipping publish"
+            exit 0
+          fi
+          gh release create "v${ver}" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$BIN v${ver}" --notes-file notes.md

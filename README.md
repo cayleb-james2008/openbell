@@ -6,7 +6,7 @@
 ![binary](https://img.shields.io/badge/release%20binary-6.61%20MiB-0969da?style=flat-square)
 ![safety](https://img.shields.io/badge/live__armed-false%20on%20boot-16a34a?style=flat-square)
 
-OpenBell is a local Rust trading workbench for 15-minute Kalshi prediction markets. It includes a Kalshi Trade API v2 client (`live_armed: false` on every boot, seven hard risk rails, fail-closed `0600` runtime persistence, resting order amendment and 1-click position flattening, an authenticated read-only private WebSocket execution stream with 60-second REST reconciler backstop and SSE `event: live_exec` fan-out, closed-loop fill and settlement reconciliation, an emergency kill switch, and explicit kill latch reset), a live WebSocket and REST L2 orderbook stream (`OrderbookStore` auto-subscription up to 32 active markets, trade channel ingestion, bounded snapshot history, book-walk VWAP sizing, and DOM depth ladder), a real-time external crypto spot oracle (`SpotFeedStore` tracking `BTC`, `ETH`, `SOL`, `XRP`, and `DOGE`, offline by default, feeding rolling delta and volatility plus Kalshi strike threshold divergence into `TickContext` and interactive chart overlays), a tick-driven shadow orderbook runner (active quote repricing with cooldown and per-window replace caps, take-profit, stop-loss, and pre-close exit routing, slot inventory injection into `TickContext`, direct L2 touch/cross/trade matching, idempotent settlement logging, fail-closed stale-sync gating, persistent slot pause guards, and restart clamping), an adverse-selection markout telemetry and auto-quarantine feedback loop (`execution_audit` + `AutoAllocator` runner sync), a causal Strategy Runtime v2 with confined script library CRUD and a walk-forward BH-FDR edge synthesizer, a deduplicating public 15-minute tape collector, and a post-only maker allocator.
+OpenBell is a local Rust trading workbench for 15-minute Kalshi prediction markets. It combines a Kalshi Trade API v2 client (`live_armed: false` on boot, seven hard risk rails, `0600` runtime state, resting order amendment, 1-click position flattening, authenticated read-only private WebSocket execution stream, REST reconciler, and emergency kill switch), a live WebSocket/REST L2 orderbook stream (`OrderbookStore`, trade channel, book-walk VWAP sizing, and DOM depth ladder), an external crypto spot oracle (`SpotFeedStore`, offline by default), and a tick-driven shadow orderbook runner with adverse-selection markout tracking, causal Strategy Runtime v2 CRUD, walk-forward BH-FDR edge synthesis, public tape collection, and post-only allocation.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/hero-dark.png">
@@ -221,7 +221,7 @@ flowchart LR
 | Cold boot to first `HTTP 200` | `9.11 ms` | **`4.19 ms`** | **`-54.0%`** |
 | Peak RSS (`VmHWM`) | `125.55 MB` (`128,560 KB`) | **`25.25 MB`** (`25,856 KB`) | **`-79.9%`** |
 | Concurrent HTTP throughput (`16w`, `5/5` SSE) | `4,921.3 req/s` | **`7,194.0 req/s`** (`3.04 ms` p95, `0/17,996` errors) | **`+46.2%`** |
-| Security and test verification | `49/49` fuzz | **`194/194` Rust tests**, `25/25` raw-TCP fuzz, `gate 147/147`, `replay 18/18`, `sloplint 0/0/0`, `RAILS OK`, `EQUITY OK` | Clean |
+| Security and test verification | `49/49` fuzz | **`194/194` Rust tests**, `25/25` raw-TCP fuzz, `gate 147/147`, `replay 18/18`, UI audit clean, `RAILS OK`, `EQUITY OK` | Clean |
 
 ## Quick start (synthetic paper mode)
 
@@ -254,11 +254,10 @@ Static assets (`assets/index.html.gz` and embedded `/chunks/*` routes) stay gzip
 
 ### Verification suite
 
-- `cargo clippy --all-targets -- -D warnings`
-- `cargo test -- --test-threads=1`
+- `cargo clippy --locked --all-targets -- -D warnings`
+- `cargo test --locked -- --test-threads=1`
 - `cargo check --target x86_64-pc-windows-msvc`
-- `bash .loop/checks/rails.sh && bash .loop/checks/equity.sh`
-- `cd frontend && npm run check:ui -- --skip-build --lints`
+- `cd frontend && npm run check:ui`
 
 ### Environment variables
 

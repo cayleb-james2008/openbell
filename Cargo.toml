@@ -2,6 +2,7 @@
 name = "openbell-rs"
 version = "0.36.0"
 edition = "2021"
+license = "MIT"
 
 [profile.release]
 lto = "fat"

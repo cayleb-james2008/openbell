@@ -924,7 +924,7 @@ fn h1_spot_oracle_corrupt_cache_outlier_clock_skew_and_symlink_safety() {
     bytes.extend_from_slice(br#"{"ts_ms":170000,"asset":"BTC","price":"#);
     std::fs::write(&spot_path, &bytes).unwrap();
 
-    // Mock spot WS sending: 1) excessive future clock skew tick, 2) outlier 100x spike tick, 3) valid tick
+    // Mock spot WS sending: 1) excessive future clock skew tick, 2) outlier 100-fold spike tick, 3) valid tick
     let ws_listener = TcpListener::bind(("127.0.0.1", 0)).unwrap();
     let ws_port = ws_listener.local_addr().unwrap().port();
     let stop_ws = Arc::new(AtomicBool::new(false));

@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@source not "../DESIGN.md";
 @source not "../e2e";
 
 /* Tokens: house roles (tokens.css), calm quant desk theme (theme.css), self-hosted Geist fonts (fonts.css). */
