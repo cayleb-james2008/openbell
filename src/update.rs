@@ -1087,9 +1087,16 @@ mod tests {
         assert!(e.contains("did not answer --version"), "{e}");
         let pid: i32 = std::fs::read_to_string(&pidfile).unwrap().trim().parse().unwrap();
         // Signal 0 only asks whether the process still exists.
-        // A killed process reparented to init may stay a zombie until reaped; a zombie is stopped.
-        let stat = std::fs::read_to_string(format!("/proc/{pid}/stat")).unwrap_or_default();
-        let state = stat.rsplit(')').next().unwrap_or("").trim().chars().next();
+        // A killed process reparented to init may briefly finish exiting (R -> Z) before being reaped.
+        let mut state = None;
+        for _ in 0..40 {
+            let stat = std::fs::read_to_string(format!("/proc/{pid}/stat")).unwrap_or_default();
+            state = stat.rsplit(')').next().unwrap_or("").trim().chars().next();
+            if matches!(state, None | Some('Z')) {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(25));
+        }
         assert!(matches!(state, None | Some('Z')), "the grandchild {pid} survived the failed proof: state {state:?}");
     }
 }
