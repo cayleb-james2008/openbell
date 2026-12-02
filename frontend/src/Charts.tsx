@@ -428,7 +428,7 @@ export function EquityDrawdownChart({
         <line x1={PADL} x2={W - PADR} y1={ddTop} y2={ddTop} style={{ stroke: "var(--hairline)" }} />
         <line x1={PADL} x2={W - PADR} y1={ddBot} y2={ddBot} style={{ stroke: "var(--hairline)" }} />
         <text x={PADL - 8} y={ddTop + 4} textAnchor="end" fontSize={12} className="font-mono tabular-nums" style={{ fill: "var(--ink-3)" }}>
-          0%
+          {`${0}%`}
         </text>
         <text x={PADL - 8} y={ddBot + 4} textAnchor="end" fontSize={12} className="font-mono tabular-nums" style={{ fill: "var(--destructive-foreground)" }}>
           -{maxDdAbs.toFixed(0)}%

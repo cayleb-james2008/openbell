@@ -1,7 +1,7 @@
 // Walk-Forward Edge Synthesizer UI for discovering, filtering (BH-FDR + Deflated Sharpe),
 // previewing, testing, and saving v2 strategy scripts. Strictly paper-only.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BookmarkPlus, CheckCircle2, Code2, FlaskConical, Play, Sparkles, TriangleAlert } from "lucide-react";
+import { BookmarkPlus, CheckCircle2, Code2, Cpu, FlaskConical, Play, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 import {
   Badge,
@@ -301,7 +301,7 @@ export function StrategySynthesizerPanel({
             onClick={() => void handleSynthesize()}
             className="min-h-11 w-full gap-2 px-4 text-xs font-medium sm:min-h-9"
           >
-            <Sparkles className="size-3.5" strokeWidth={1.5} aria-hidden />
+            <Cpu className="size-3.5" strokeWidth={1.5} aria-hidden />
             <span>{running ? "Synthesizing..." : "Synthesize Edges"}</span>
           </Button>
         </div>
@@ -476,15 +476,15 @@ export function StrategySynthesizerPanel({
                           </StatusPill>
                         </TableCell>
                         <TableCell className="text-right">
-                          <div
-                            className="flex flex-wrap justify-end gap-1.5"
-                            onClick={(e) => e.stopPropagation()}
-                          >
+                          <div className="flex flex-wrap justify-end gap-1.5">
                             <Button
                               variant="outline"
                               size="sm"
                               className="min-h-11 px-2.5 text-xs sm:min-h-8"
-                              onClick={() => setSelectedId(c.id)}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedId(c.id);
+                              }}
                             >
                               <span>Preview</span>
                             </Button>
@@ -493,7 +493,10 @@ export function StrategySynthesizerPanel({
                               size="sm"
                               data-synth-test={c.name}
                               className="min-h-11 gap-1 px-2.5 text-xs sm:min-h-8"
-                              onClick={() => onTestInSandbox(c.source, c.name)}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onTestInSandbox(c.source, c.name);
+                              }}
                             >
                               <Play className="size-3" aria-hidden />
                               <span>Test in Sandbox</span>
@@ -504,7 +507,10 @@ export function StrategySynthesizerPanel({
                               data-synth-save={c.name}
                               disabled={savingName === c.name}
                               className="min-h-11 gap-1 px-2.5 text-xs sm:min-h-8"
-                              onClick={() => void handleSaveCandidate(c)}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                void handleSaveCandidate(c);
+                              }}
                             >
                               <BookmarkPlus className="size-3" aria-hidden />
                               <span>{savingName === c.name ? "Saving..." : "Save to Library"}</span>

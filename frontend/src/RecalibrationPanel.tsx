@@ -159,7 +159,7 @@ export function RecalibrationPanel({
           {recal ? (
             <IsotonicRecalibrationChart buckets={recal.buckets} />
           ) : (
-            <div className="h-56 animate-pulse rounded-md bg-track" />
+            <div className="h-56 skeleton motion-reduce:animate-none animate-pulse rounded-md bg-track" />
           )}
         </div>
 

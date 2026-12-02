@@ -1107,8 +1107,8 @@ export function App() {
             data-order-ticket-drawer
             className={
               wide
-                ? "fixed inset-y-0 right-0 z-50 flex w-full max-w-[920px] flex-col border-l border-hairline bg-canvas text-ink shadow-(--elev-lift) outline-none"
-                : "fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col rounded-t-[14px] border-t border-hairline bg-canvas text-ink shadow-(--elev-lift) outline-none"
+                ? "fixed inset-y-0 right-0 z-50 flex w-full max-w-[920px] flex-col border-l border-hairline bg-canvas text-ink shadow-(--elev-lift) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                : "fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col rounded-t-[14px] border-t border-hairline bg-canvas text-ink shadow-(--elev-lift) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             }
           >
             <div className="flex items-center justify-between gap-3 border-b border-hairline bg-surface px-5 py-3.5">
@@ -1167,8 +1167,8 @@ export function App() {
             data-rule-editor-drawer
             className={
               wide
-                ? "fixed inset-y-0 right-0 z-50 flex w-full max-w-[960px] flex-col border-l border-hairline bg-canvas text-ink shadow-(--elev-lift) outline-none"
-                : "fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col rounded-t-[14px] border-t border-hairline bg-canvas text-ink shadow-(--elev-lift) outline-none"
+                ? "fixed inset-y-0 right-0 z-50 flex w-full max-w-[960px] flex-col border-l border-hairline bg-canvas text-ink shadow-(--elev-lift) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                : "fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col rounded-t-[14px] border-t border-hairline bg-canvas text-ink shadow-(--elev-lift) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             }
           >
             <div className="flex items-center justify-between gap-3 border-b border-hairline bg-surface px-5 py-3.5">

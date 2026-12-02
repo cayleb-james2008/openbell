@@ -134,7 +134,7 @@ export function EdgeAuditPanel({
 
       {!audit ? (
         <div className="p-4">
-          <div className="h-36 animate-pulse rounded-md bg-track" />
+          <div className="h-36 skeleton motion-reduce:animate-none animate-pulse rounded-md bg-track" />
         </div>
       ) : (
         <div className="divide-y divide-hairline">

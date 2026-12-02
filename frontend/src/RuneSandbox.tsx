@@ -413,10 +413,10 @@ export function RuneSandbox({
   };
 
   return (
-    <div
+    <section
       id="rune-sandbox"
       data-rune-sandbox
-      className="rounded-[10px] border border-hairline bg-surface p-4 shadow-(--elev-card)"
+      className="border-y border-hairline bg-surface p-4 shadow-(--elev-card)"
     >
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-3">
@@ -599,9 +599,11 @@ export function RuneSandbox({
       {/* Delete Confirmation Modal & Guard */}
       {deleteConfirmOpen && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh]">
-          <div
-            aria-hidden="true"
-            className="fixed inset-0 bg-ink/40"
+          <button
+            type="button"
+            aria-label="Cancel delete dialog"
+            tabIndex={-1}
+            className="fixed inset-0 cursor-default bg-ink/40"
             onClick={() => {
               if (!mutatingLibrary) setDeleteConfirmOpen(false);
             }}
@@ -611,7 +613,7 @@ export function RuneSandbox({
             role="dialog"
             aria-modal="true"
             aria-labelledby="sandbox-delete-title"
-            className="relative z-10 w-[calc(100%-24px)] max-w-[460px] overflow-hidden rounded-[12px] border border-hairline bg-surface text-ink shadow-(--elev-lift) outline-none"
+            className="relative z-10 w-[calc(100%-24px)] max-w-[460px] overflow-hidden rounded-[12px] border border-hairline bg-surface text-ink shadow-(--elev-lift) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <div className="border-b border-hairline px-5 py-4">
               <div className="flex items-start gap-2.5">
@@ -777,7 +779,7 @@ export function RuneSandbox({
                   }
                 }}
                 rows={12}
-                className="mono min-h-[240px] w-full resize-y bg-transparent px-3 py-3 text-xs leading-5 text-ink outline-none"
+                className="mono min-h-[240px] w-full resize-y bg-transparent px-3 py-3 text-xs leading-5 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               />
             </div>
           </div>
@@ -1004,6 +1006,6 @@ export function RuneSandbox({
           )}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

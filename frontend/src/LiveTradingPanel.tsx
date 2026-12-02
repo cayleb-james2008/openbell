@@ -171,9 +171,11 @@ export function ArmLiveModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh]">
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 bg-ink/40"
+      <button
+        type="button"
+        aria-label="Close modal"
+        tabIndex={-1}
+        className="fixed inset-0 cursor-default bg-ink/40"
         onClick={() => onOpenChange(false)}
       />
       <div
@@ -182,7 +184,7 @@ export function ArmLiveModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="arm-live-title"
-        className="relative z-10 max-h-[85dvh] w-[calc(100%-24px)] max-w-[520px] overflow-y-auto rounded-[12px] border border-hairline bg-surface text-ink shadow-(--elev-lift) outline-none"
+        className="relative z-10 max-h-[85dvh] w-[calc(100%-24px)] max-w-[520px] overflow-y-auto rounded-[12px] border border-hairline bg-surface text-ink shadow-(--elev-lift) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <div className="flex items-start justify-between gap-3 border-b border-hairline px-5 py-4">
           <div className="flex items-start gap-2.5">
@@ -406,9 +408,11 @@ export function ResetKillLatchModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh]">
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 bg-ink/40"
+      <button
+        type="button"
+        aria-label="Close modal"
+        tabIndex={-1}
+        className="fixed inset-0 cursor-default bg-ink/40"
         onClick={() => {
           if (!lockRef.current) onOpenChange(false);
         }}
@@ -419,7 +423,7 @@ export function ResetKillLatchModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="reset-kill-title"
-        className="relative z-10 max-h-[85dvh] w-[calc(100%-24px)] max-w-[500px] overflow-y-auto rounded-[12px] border border-hairline bg-surface text-ink shadow-(--elev-lift) outline-none"
+        className="relative z-10 max-h-[85dvh] w-[calc(100%-24px)] max-w-[500px] overflow-y-auto rounded-[12px] border border-hairline bg-surface text-ink shadow-(--elev-lift) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <div className="flex items-start justify-between gap-3 border-b border-hairline px-5 py-4">
           <div className="flex items-start gap-2.5">
@@ -1817,7 +1821,7 @@ export function LiveDeskWorkspace({
             >
               <span
                 aria-hidden="true"
-                className={"size-2 rounded-full " + (postOnly ? "bg-blue" : "bg-ink-3")}
+                className={"h-2 w-1 rounded-[1px] " + (postOnly ? "bg-blue" : "bg-ink-3")}
               />
               <span>{postOnly ? "Post-Only ON" : "Standard"}</span>
             </button>
@@ -2125,6 +2129,7 @@ export function LiveDeskWorkspace({
                                       <input
                                         id={`amend-count-${ord.orderId}`}
                                         data-amend-count={ord.orderId}
+                                        aria-label={`Reduce Qty (opt, max ${maxQty})`}
                                         type="number"
                                         min={1}
                                         max={maxQty}

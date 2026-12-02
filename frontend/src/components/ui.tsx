@@ -100,7 +100,7 @@ export function StatusPill({
         className,
       )}
     >
-      <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full", dotCls)} />
+      <span aria-hidden="true" className={cn("h-2 w-1 shrink-0 rounded-[1px]", dotCls)} />
       {children}
     </span>
   );

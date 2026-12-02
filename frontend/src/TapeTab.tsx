@@ -150,8 +150,8 @@ function MarketInspector({
           data-market-drawer
           className={
             wide
-              ? "fixed inset-y-0 right-0 z-50 flex w-full max-w-[540px] flex-col border-l border-hairline bg-surface text-ink shadow-(--elev-lift) outline-none"
-              : "fixed inset-x-0 bottom-0 z-50 flex max-h-[88dvh] flex-col rounded-t-[14px] border-t border-hairline bg-surface text-ink shadow-(--elev-lift) outline-none"
+              ? "fixed inset-y-0 right-0 z-50 flex w-full max-w-[540px] flex-col border-l border-hairline bg-surface text-ink shadow-(--elev-lift) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              : "fixed inset-x-0 bottom-0 z-50 flex max-h-[88dvh] flex-col rounded-t-[14px] border-t border-hairline bg-surface text-ink shadow-(--elev-lift) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           }
         >
           {market && (
@@ -242,7 +242,7 @@ function MarketInspector({
                     </span>
                   </div>
                   {loading ? (
-                    <div className="h-48 animate-pulse rounded-md bg-track" />
+                    <div className="h-48 skeleton motion-reduce:animate-none animate-pulse rounded-md bg-track" />
                   ) : err ? (
                     <p role="alert" className="text-xs text-destructive-foreground">
                       Could not load market history: {err}
@@ -651,10 +651,10 @@ export function TapeTab({
       {/* Content states */}
       {!marketsRead ? (
         <div className="rounded-[10px] border border-hairline bg-surface p-6">
-          <div className="h-6 w-48 animate-pulse rounded bg-track" />
+          <div className="h-6 w-48 skeleton motion-reduce:animate-none animate-pulse rounded bg-track" />
           <div className="mt-3 space-y-2">
-            <div className="h-10 w-full animate-pulse rounded bg-track" />
-            <div className="h-10 w-full animate-pulse rounded bg-track" />
+            <div className="h-10 w-full skeleton motion-reduce:animate-none animate-pulse rounded bg-track" />
+            <div className="h-10 w-full skeleton motion-reduce:animate-none animate-pulse rounded bg-track" />
           </div>
         </div>
       ) : !marketsRead.ok ? (

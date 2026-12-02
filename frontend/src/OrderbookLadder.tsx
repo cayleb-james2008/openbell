@@ -502,9 +502,9 @@ export function OrderbookLadder({
       {/* Main Content: Loading / Degraded / Paired DOM Columns */}
       {loading && !activeSnapshot ? (
         <div className="space-y-2 py-2">
-          <div className="h-8 w-full animate-pulse rounded bg-track" />
-          <div className="h-8 w-full animate-pulse rounded bg-track" />
-          <div className="h-8 w-full animate-pulse rounded bg-track" />
+          <div className="h-8 w-full skeleton motion-reduce:animate-none animate-pulse rounded bg-track" />
+          <div className="h-8 w-full skeleton motion-reduce:animate-none animate-pulse rounded bg-track" />
+          <div className="h-8 w-full skeleton motion-reduce:animate-none animate-pulse rounded bg-track" />
         </div>
       ) : error && !hasDepth && !inspectingHistory ? (
         <div

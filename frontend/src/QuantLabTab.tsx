@@ -337,7 +337,7 @@ export function QuantLabTab({
             {calibration ? (
               <CalibrationReliabilityChart buckets={calibration.buckets} />
             ) : (
-              <div className="h-56 animate-pulse rounded-lg bg-track" />
+              <div className="h-56 skeleton motion-reduce:animate-none animate-pulse rounded-lg bg-track" />
             )}
           </div>
 
@@ -443,7 +443,7 @@ export function QuantLabTab({
             {mc ? (
               <MonteCarloFanChart mc={mc} />
             ) : (
-              <div className="h-56 animate-pulse rounded-lg bg-track" />
+              <div className="h-56 skeleton motion-reduce:animate-none animate-pulse rounded-lg bg-track" />
             )}
           </div>
 

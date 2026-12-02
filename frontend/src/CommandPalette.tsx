@@ -93,9 +93,11 @@ export function CommandPalette({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh]">
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 bg-ink/35"
+      <button
+        type="button"
+        aria-label="Close command palette"
+        tabIndex={-1}
+        className="fixed inset-0 cursor-default bg-ink/35"
         onClick={() => onOpenChange(false)}
       />
       <div
@@ -104,7 +106,7 @@ export function CommandPalette({
         role="dialog"
         aria-modal="true"
         aria-label="OpenBell Command Palette"
-        className="relative z-10 w-[calc(100%-24px)] max-w-[640px] overflow-hidden rounded-[12px] border border-hairline bg-surface text-ink shadow-(--elev-lift) outline-none"
+        className="relative z-10 w-[calc(100%-24px)] max-w-[640px] overflow-hidden rounded-[12px] border border-hairline bg-surface text-ink shadow-(--elev-lift) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <Command label="OpenBell Command Palette" className="flex flex-col">
           <div className="flex items-center gap-2 border-b border-hairline px-3.5 py-2.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-ring">
@@ -115,7 +117,7 @@ export function CommandPalette({
               autoFocus
               aria-label="Search tickers, strategies, slots, or Quant Lab"
               placeholder="Jump to ticker, strategy, slot, or Quant Lab…"
-              className="min-h-11 flex-1 bg-transparent text-sm text-ink placeholder:text-ink-3 outline-none focus-visible:outline-none sm:min-h-8"
+              className="min-h-11 flex-1 bg-transparent text-sm text-ink placeholder:text-ink-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:min-h-8"
             />
               <button
                 type="button"

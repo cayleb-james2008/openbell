@@ -49,6 +49,11 @@ input, textarea, select, [contenteditable] {
   caret-color: var(--blue);
 }
 
+button, a, [role="button"], input, select, textarea, summary {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
 [data-sonner-toaster] [data-sonner-toast] {
   min-height: 44px !important;
   background: var(--surface) !important;

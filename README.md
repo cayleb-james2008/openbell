@@ -199,18 +199,7 @@ OpenBell is a local Rust trading workbench for 15-minute Kalshi prediction marke
 
 ## Causal execution and fail-closed risk pipeline
 
-```mermaid
-flowchart LR
-  T["15m Public Tape (snapshots.jsonl)"] --> S["Strategy Runtime v1/v2 & Causal OOS Split (60% IS / 40% OOS)"]
-  S --> Y["Walk-Forward Synthesizer (BH-FDR + Deflated Sharpe + 1-bar Canary)"]
-  Y --> Q["PAV Isotonic Recalibration & Tournament (|r| <= 0.65)"]
-  Q --> A["Fractional-Kelly Post-Only Auto-Allocator + Slippage Ladder (+0c..+3c)"]
-  A --> B["1,000-Trial 30d Bootstrap Stress (+0c / +1c)"]
-  B --> P["Dry-Run Order Plan + 1x/2x/5x Liquidity Capacity (live_armed = false)"]
-  P --> R{"7 Hard Risk Rails + X-OpenBell-CSRF + Loopback-Only"}
-  R -- "Fail Closed (403)" --> D["Disarmed Paper Mode / Emergency Kill Switch"]
-  R -- "confirm_arm = true" --> K["Kalshi Trade API v2 (RSA-PSS SHA-256)"]
-```
+![OpenBell Architecture](docs/architecture.svg)
 
 ## Verified baseline (`v0.36.0`)
 

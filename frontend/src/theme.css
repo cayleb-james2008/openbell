@@ -134,3 +134,10 @@ h1, h2, h3, .font-heading {
   background: var(--blue-soft);
   color: var(--ink);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

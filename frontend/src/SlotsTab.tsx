@@ -304,8 +304,8 @@ export function SlotsTab({
       {/* Active slots table */}
       {!slotsRead ? (
         <div className="rounded-[10px] border border-hairline bg-surface p-6">
-          <div className="h-6 w-48 animate-pulse rounded bg-track" />
-          <div className="mt-3 h-24 w-full animate-pulse rounded bg-track" />
+          <div className="h-6 w-48 skeleton motion-reduce:animate-none animate-pulse rounded bg-track" />
+          <div className="mt-3 h-24 w-full skeleton motion-reduce:animate-none animate-pulse rounded bg-track" />
         </div>
       ) : !slotsRead.ok ? (
         <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-hairline bg-surface p-5">

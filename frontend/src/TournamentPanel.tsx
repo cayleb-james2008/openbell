@@ -2,7 +2,7 @@
 // 12x12 Return Correlation Matrix SVG, and Entry-Price x Time-to-Close Edge-by-Regime Heatmap.
 // Strictly paper-only; zero user-facing internal engine jargon.
 import { type RefObject, useCallback, useEffect, useMemo, useState } from "react";
-import { AlertTriangle, Grid3X3, RefreshCw, Sparkles, Trophy } from "lucide-react";
+import { AlertTriangle, Grid3X3, Layers, RefreshCw, Trophy } from "lucide-react";
 import {
   Badge,
   Button,
@@ -148,7 +148,7 @@ export function TournamentPanel({
         <div id="tournament-lineup" className="border-b border-hairline bg-board/30 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Sparkles className="size-3.5 text-info-foreground" aria-hidden />
+              <Layers className="size-3.5 text-info-foreground" aria-hidden />
               <h4 className="text-xs font-semibold text-ink">
                 Optimal Uncorrelated 4-Slot Lineup (|r| &le; {(data?.optimalLineup.maxCorrelationLimit ?? 0.65).toFixed(2)})
               </h4>
@@ -216,7 +216,7 @@ export function TournamentPanel({
         <div id="tournament-table">
           {!data ? (
             <div className="p-4">
-              <div className="h-44 animate-pulse rounded-lg bg-track" />
+              <div className="h-44 skeleton motion-reduce:animate-none animate-pulse rounded-lg bg-track" />
             </div>
           ) : filteredRankings.length === 0 ? (
             <p role="status" className="p-5 text-sm text-ink-2">
@@ -357,7 +357,7 @@ export function TournamentPanel({
           {data ? (
             <CorrelationMatrixChart data={data.correlation} lineupSet={lineupSet} />
           ) : (
-            <div className="h-64 animate-pulse rounded-lg bg-track" />
+            <div className="h-64 skeleton motion-reduce:animate-none animate-pulse rounded-lg bg-track" />
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-2.5 text-xs text-ink-3">
@@ -392,7 +392,7 @@ export function TournamentPanel({
               cells={data.regimeCells}
             />
           ) : (
-            <div className="h-64 animate-pulse rounded-lg bg-track" />
+            <div className="h-64 skeleton motion-reduce:animate-none animate-pulse rounded-lg bg-track" />
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-2.5 text-xs text-ink-3">

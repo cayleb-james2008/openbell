@@ -259,9 +259,11 @@ function LiveAutoConfirmModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh]">
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 bg-ink/40"
+      <button
+        type="button"
+        aria-label="Close modal"
+        tabIndex={-1}
+        className="fixed inset-0 cursor-default bg-ink/40"
         onClick={() => {
           if (!busy) onOpenChange(false);
         }}
@@ -271,7 +273,7 @@ function LiveAutoConfirmModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="runner-live-confirm-title"
-        className="relative z-10 max-h-[85dvh] w-[calc(100%-24px)] max-w-[500px] overflow-y-auto rounded-[12px] border border-hairline bg-surface text-ink shadow-(--elev-lift) outline-none"
+        className="relative z-10 max-h-[85dvh] w-[calc(100%-24px)] max-w-[500px] overflow-y-auto rounded-[12px] border border-hairline bg-surface text-ink shadow-(--elev-lift) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <div className="flex items-start justify-between gap-3 border-b border-hairline px-5 py-4">
           <div className="flex items-start gap-2.5">
@@ -1269,6 +1271,7 @@ export function ShadowRunnerPanel({
                         <input
                           id={`slot-${slot.slot_id}-reprice-cooldown`}
                           data-slot-reprice-cooldown={slot.slot_id}
+                          aria-label={`Slot ${slot.slot_id} Reprice Cooldown (s)`}
                           type="number"
                           min={0}
                           max={300}
@@ -1293,6 +1296,7 @@ export function ShadowRunnerPanel({
                         <input
                           id={`slot-${slot.slot_id}-max-replaces`}
                           data-slot-max-replaces={slot.slot_id}
+                          aria-label={`Slot ${slot.slot_id} Max Replaces / Win`}
                           type="number"
                           min={0}
                           max={50}
@@ -1317,6 +1321,7 @@ export function ShadowRunnerPanel({
                         <input
                           id={`slot-${slot.slot_id}-take-profit`}
                           data-slot-take-profit={slot.slot_id}
+                          aria-label={`Slot ${slot.slot_id} Take Profit (c)`}
                           type="number"
                           min={1}
                           max={99}
@@ -1341,6 +1346,7 @@ export function ShadowRunnerPanel({
                         <input
                           id={`slot-${slot.slot_id}-stop-loss`}
                           data-slot-stop-loss={slot.slot_id}
+                          aria-label={`Slot ${slot.slot_id} Stop Loss (c)`}
                           type="number"
                           min={1}
                           max={99}
@@ -1365,6 +1371,7 @@ export function ShadowRunnerPanel({
                         <input
                           id={`slot-${slot.slot_id}-exit-before-close`}
                           data-slot-exit-before-close={slot.slot_id}
+                          aria-label={`Slot ${slot.slot_id} Exit Before Close (s)`}
                           type="number"
                           min={0}
                           max={600}
